@@ -254,6 +254,15 @@ footer{background:#06112a;color:#9fabc7;padding:70px 0 30px;font-size:.9rem}
   .hero-logo{display:none}
   .about-media .badge{top:auto;bottom:-30px;left:10px}
 }
+/* videos */
+.videos{background:linear-gradient(180deg,var(--navy),var(--navy-2));color:#fff}
+.vrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.vcard{scroll-snap-align:start;background:rgba(255,255,255,.05);border:1px solid rgba(212,168,75,.25);border-radius:16px;overflow:hidden}
+.vcard video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.vcard p{margin:0;padding:12px 14px 14px;font-size:.92rem;line-height:1.45}
+.follow{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.follow a{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid var(--gold);color:#fff;font-weight:600;font-size:.92rem;transition:.25s}
+.follow a:hover{background:var(--gold);color:var(--navy)}
 </style>
 </head>
 <body>
@@ -284,6 +293,7 @@ footer{background:#06112a;color:#9fabc7;padding:70px 0 30px;font-size:.9rem}
       <li><a href="#about" data-i18n="nav.about"></a></li>
       <li><a href="#services" data-i18n="nav.services"></a></li>
       <li><a href="#projects" data-i18n="nav.projects"></a></li>
+      <li><a href="#videos" data-i18n="nav.videos"></a></li>
       <li><a href="#process" data-i18n="nav.process"></a></li>
       <li><a href="du-toan.html" data-i18n="nav.estimate" style="color:var(--gold-2)"></a></li>
       <li><a href="#careers" data-i18n="nav.careers"></a></li>
@@ -417,6 +427,31 @@ footer{background:#06112a;color:#9fabc7;padding:70px 0 30px;font-size:.9rem}
   </div>
 </section>
 
+<section class="videos on-dark" id="videos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow" data-i18n="vid.eyebrow"></span><h2 data-i18n-html="vid.title"></h2></div>
+      <p data-i18n="vid.sub" style="max-width:420px;opacity:.85"></p>
+    </div>
+    <div class="vrow">
+      <div class="vcard"><video src="videos/rb38.mp4" poster="videos/rb38.jpg" controls playsinline muted loop preload="none"></video><p data-i18n="vid.38"></p></div>
+      <div class="vcard"><video src="videos/rb37.mp4" poster="videos/rb37.jpg" controls playsinline muted loop preload="none"></video><p data-i18n="vid.37"></p></div>
+      <div class="vcard"><video src="videos/rb36.mp4" poster="videos/rb36.jpg" controls playsinline muted loop preload="none"></video><p data-i18n="vid.36"></p></div>
+      <div class="vcard"><video src="videos/rb35.mp4" poster="videos/rb35.jpg" controls playsinline muted loop preload="none"></video><p data-i18n="vid.35"></p></div>
+      <div class="vcard"><video src="videos/rb34.mp4" poster="videos/rb34.jpg" controls playsinline muted loop preload="none"></video><p data-i18n="vid.34"></p></div>
+      <div class="vcard"><video src="videos/rb33.mp4" poster="videos/rb33.jpg" controls playsinline muted loop preload="none"></video><p data-i18n="vid.33"></p></div>
+      <div class="vcard"><video src="videos/rb32.mp4" poster="videos/rb32.jpg" controls playsinline muted loop preload="none"></video><p data-i18n="vid.32"></p></div>
+      <div class="vcard"><video src="videos/rb31.mp4" poster="videos/rb31.jpg" controls playsinline muted loop preload="none"></video><p data-i18n="vid.31"></p></div>
+    </div>
+    <div class="follow">
+      <a href="https://www.facebook.com/1120471484472527" target="_blank" rel="noopener">Facebook · RB Home Laos</a>
+      <a href="https://www.tiktok.com/@rbhome_laos" target="_blank" rel="noopener">TikTok · @rbhome_laos</a>
+      <a href="https://www.instagram.com/rbhomelaos" target="_blank" rel="noopener">Instagram · @rbhomelaos</a>
+      <a href="https://www.threads.com/@rbhomelaos" target="_blank" rel="noopener">Threads · @rbhomelaos</a>
+    </div>
+  </div>
+</section>
+
 <section class="process" id="process">
   <div class="wrap">
     <div class="sec-head reveal" style="justify-content:center;text-align:center">
@@ -487,7 +522,7 @@ footer{background:#06112a;color:#9fabc7;padding:70px 0 30px;font-size:.9rem}
       <p class="lead" data-i18n="ct.sub"></p>
       <div class="info">
         <a href="https://wa.me/8562095813368" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>+856 20 95 813 368</b></span></a>
-        <a href="tel:+8562099133888"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Hotline</small><b>+856 20 99 133 888</b></span></a>
+        <a href="tel:+8562099655888"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Hotline</small><b>+856 20 99 655 888</b></span></a>
         <a href="https://maps.app.goo.gl/YhvadJZnL5FGnxwz5" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small data-i18n="ct.addrL"></small><b data-i18n="ct.addr"></b></span></a>
         <div><span class="ic"><svg><use href="#i-clock"/></svg></span><span><small data-i18n="ct.hoursL"></small><b data-i18n="ct.hours"></b></span></div>
         <a href="https://www.facebook.com/1120471484472527" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-fb"/></svg></span><span><small>Facebook</small><b>RB Home Laos</b></span></a>
@@ -521,9 +556,12 @@ footer{background:#06112a;color:#9fabc7;padding:70px 0 30px;font-size:.9rem}
         <li><a href="#projects" data-i18n="nav.projects"></a></li><li><a href="du-toan.html" data-i18n="nav.estimate"></a></li><li><a href="#careers" data-i18n="nav.careers"></a></li></ul></div>
       <div><h4 data-i18n="nav.contact"></h4><ul>
         <li><a href="https://wa.me/8562095813368" target="_blank" rel="noopener">WhatsApp: +856 20 95 813 368</a></li>
-        <li><a href="tel:+8562099133888">Hotline: +856 20 99 133 888</a></li>
+        <li><a href="tel:+8562099655888">Hotline: +856 20 99 655 888</a></li>
         <li><a href="https://maps.app.goo.gl/YhvadJZnL5FGnxwz5" target="_blank" rel="noopener" data-i18n="ct.addrShort"></a></li>
-        <li><a href="https://www.facebook.com/1120471484472527" target="_blank" rel="noopener">Facebook: RB Home Laos</a></li></ul></div>
+        <li><a href="https://www.facebook.com/1120471484472527" target="_blank" rel="noopener">Facebook: RB Home Laos</a></li>
+        <li><a href="https://www.tiktok.com/@rbhome_laos" target="_blank" rel="noopener">TikTok: @rbhome_laos</a></li>
+        <li><a href="https://www.instagram.com/rbhomelaos" target="_blank" rel="noopener">Instagram: @rbhomelaos</a></li>
+        <li><a href="https://www.threads.com/@rbhomelaos" target="_blank" rel="noopener">Threads: @rbhomelaos</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span id="yr"></span> RB HOME LAOS CO., LTD</span><span>Design • Build • Quality • Lifetime Care</span></div>
   </div>
