@@ -57,6 +57,10 @@ select:focus,input[type=number]:focus{border-color:var(--gold);background:#fff}
 .seg{display:flex;gap:8px}
 .seg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 6px;font:600 .9rem var(--sans);cursor:pointer;color:var(--ink)}
 .seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rate-note{margin-top:18px;padding:12px 14px;border:1.5px solid var(--gold);border-radius:12px;background:#fffaf0;font-size:.85rem}
+input.bad{border-color:#b42318!important}
+td small{display:block;color:var(--muted);font-size:.74rem}
+tr.tot td small{color:#c3cbe0}
 .pkgs{display:grid;gap:10px}
 .pkg{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px;position:relative;transition:.2s}
 .pkg.on{border-color:var(--gold);background:linear-gradient(135deg,#fffaf0,#fff);box-shadow:0 8px 24px -14px rgba(168,125,42,.6)}
@@ -75,16 +79,19 @@ details[open] summary::after{content:" –"}
 .r-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .r-head h2{font-size:1.6rem}
 .r-head small{color:var(--muted)}
-.total-box{background:var(--navy);color:#fff;border-radius:16px;padding:20px 24px;margin:22px 0;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;position:relative;overflow:hidden}
+.total-box{background:var(--navy);color:#fff;border-radius:16px;padding:20px 24px;margin:22px 0;display:grid;grid-template-columns:1.6fr 1fr;gap:16px;position:relative;overflow:hidden}
 .total-box::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--grad-gold)}
 .total-box span{display:block;font-size:.75rem;color:#9fabc7;text-transform:uppercase;letter-spacing:.08em}
-.total-box .big{font-family:"Playfair Display",serif;font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:700}
+.total-box .big{font-family:"Playfair Display",serif;font-size:clamp(1.45rem,2.7vw,2.1rem);font-weight:700}
 .total-box .mid{font-size:1.2rem;font-weight:600;margin-top:4px}
 .total-box .kip{color:#c3cbe0;font-size:.85rem}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:24px}
 .stat{background:#fbfaf7;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .stat span{font-size:.74rem;color:var(--muted);display:block}
 .stat b{font-size:1.02rem}
+.sec{font-family:var(--sans);font-size:.95rem;color:var(--navy);margin:22px 0 10px}
+table.slim{min-width:0}
+.sec-note{font-size:.84rem;color:var(--muted);margin:-4px 0 10px}
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:620px}
 th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:11px 12px;font-size:.8rem}
@@ -142,6 +149,11 @@ tr.tot td{background:var(--navy);color:var(--gold-2);font-weight:700;font-size:.
       <div><label for="w" data-t="width"></label><input type="number" id="w" min="1" max="200" step="0.1" inputmode="decimal" placeholder="10" required></div>
       <div><label for="l" data-t="length"></label><input type="number" id="l" min="1" max="200" step="0.1" inputmode="decimal" placeholder="20" required></div>
     </div>
+    <h3 data-t="sHouse"></h3>
+    <div class="row">
+      <div><label for="hw" data-t="hw"></label><input type="number" id="hw" min="1" max="200" step="0.1" inputmode="decimal" placeholder="8" required></div>
+      <div><label for="hl" data-t="hl"></label><input type="number" id="hl" min="1" max="200" step="0.1" inputmode="decimal" placeholder="14" required></div>
+    </div>
     <label style="margin-top:14px" data-t="floors"></label>
     <div class="seg" id="floors"><button type="button" data-v="1">1</button><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div>
 
@@ -151,32 +163,30 @@ tr.tot td{background:var(--navy);color:var(--gold-2);font-weight:700;font-size:.
     </div>
     <label class="chk" style="margin-top:6px"><input type="checkbox" id="tum"><span data-t="tumL"></span></label>
 
-    <h3 data-t="sPkg"></h3>
-    <div class="pkgs" id="pkgs"></div>
+    <p class="rate-note" data-th="rateNote"></p>
+
+    <label class="chk" style="margin-top:14px"><input type="checkbox" id="xint" checked><span data-t="xint"></span></label>
+
+    <label class="chk"><input type="checkbox" id="xeq" checked><span data-t="xeq"></span></label>
+    <div class="row" style="margin-top:8px">
+      <div><label for="br" data-t="br"></label><input type="number" id="br" min="1" max="20" step="1"></div>
+      <div><label for="wc" data-t="wcl"></label><input type="number" id="wc" min="1" max="20" step="1"></div>
+    </div>
 
     <details>
-      <summary data-t="sAdv"></summary>
-      <div class="row">
-        <div><label for="hw" data-t="hw"></label><input type="number" id="hw" min="3" step="0.1"></div>
-        <div><label for="hl" data-t="hl"></label><input type="number" id="hl" min="3" step="0.1"></div>
-        <div><label for="br" data-t="br"></label><input type="number" id="br" min="1" max="10" step="1"></div>
-        <div><label for="wc" data-t="wcl"></label><input type="number" id="wc" min="1" max="12" step="1"></div>
-      </div>
-    </details>
-    <details open>
       <summary data-t="sExt"></summary>
-      <label class="chk"><input type="checkbox" id="xfence" checked><span data-t="xfence"></span></label>
-      <label class="chk"><input type="checkbox" id="xgate" checked><span data-t="xgate"></span></label>
-      <label class="chk"><input type="checkbox" id="xyard" checked><span data-t="xyard"></span></label>
+      <label class="chk"><input type="checkbox" id="xfence"><span data-t="xfence"></span></label>
+      <label class="chk"><input type="checkbox" id="xgate"><span data-t="xgate"></span></label>
+      <label class="chk"><input type="checkbox" id="xyard"><span data-t="xyard"></span></label>
       <label class="chk"><input type="checkbox" id="xgarden"><span data-t="xgarden"></span></label>
-      <label class="chk"><input type="checkbox" id="xdrain" checked><span data-t="xdrain"></span></label>
+      <label class="chk"><input type="checkbox" id="xdrain"><span data-t="xdrain"></span></label>
       <div class="row" style="margin-top:8px">
         <div><label for="xcarport" data-t="xcarport"></label><input type="number" id="xcarport" min="0" step="1" placeholder="0"></div>
         <div><label for="xfill" data-t="xfill"></label><input type="number" id="xfill" min="0" max="3" step="0.1" placeholder="0"></div>
       </div>
     </details>
     <button class="btn btn-gold" type="submit" data-t="calc"></button>
-    <p class="err" id="err" data-t="errLand"></p>
+    <p class="err" id="err" role="alert"></p>
   </form>
 
   <section class="panel result" id="result" aria-live="polite">
@@ -184,9 +194,9 @@ tr.tot td{background:var(--navy);color:var(--gold-2);font-weight:700;font-size:.
   </section>
 </div>
 
-<script src="js/estimate-config.js"></script>
-<script src="js/estimate-engine.js"></script>
-<script src="js/estimate-i18n.js"></script>
-<script src="js/estimate-ui.js"></script>
+<script src="js/estimate-config.js?v=2026120506"></script>
+<script src="js/estimate-engine.js?v=2026120506"></script>
+<script src="js/estimate-i18n.js?v=2026120506"></script>
+<script src="js/estimate-ui.js?v=2026120506"></script>
 </body>
 </html>
